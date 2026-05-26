@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Blazor Shop</title>
+    <base href="/" />
+    <link href="css/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/app.css" rel="stylesheet" />
+    <link href="BlazorClient.styles.css" rel="stylesheet" />
+    <script>
+        window.shopTheme = {
+            load: () => localStorage.getItem('shop-theme') === 'dark',
+            apply: isDark => {
+                document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+                localStorage.setItem('shop-theme', isDark ? 'dark' : 'light');
+            }
+        };
+
+        window.shopTheme.apply(window.shopTheme.load());
+        window.shopConfirmDelete = name => confirm(`Удалить товар "${name}"?`);
+    </script>
+</head>
+
+<body>
+    <div id="app">Загрузка...</div>
+
+    <div id="blazor-error-ui">
+        Произошла непредвиденная ошибка.
+        <a href="" class="reload">Обновить</a>
+        <a class="dismiss">x</a>
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+.navbar-toggler {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.top-row {
+    background: #111923;
+    height: 3.5rem;
+}
+
+.navbar-brand {
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.oi {
+    font-size: 1rem;
+    top: -1px;
+    vertical-align: text-top;
+    width: 1.75rem;
+}
+
+.nav-item {
+    font-size: 0.95rem;
+    padding-bottom: 0.45rem;
+}
+
+.nav-item:first-of-type {
+    padding-top: 1rem;
+}
+
+.nav-item:last-of-type {
+    padding-bottom: 1rem;
+}
+
+.nav-item ::deep a {
+    align-items: center;
+    border-radius: 8px;
+    color: #d7e1eb;
+    display: flex;
+    min-height: 2.8rem;
+    padding: 0.45rem 0.75rem;
+}
+
+.nav-item ::deep a.active {
+    background: rgba(66, 181, 169, 0.22);
+    color: #ffffff;
+}
+
+.nav-item ::deep a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+@media (min-width: 641px) {
+    .navbar-toggler {
+        display: none;
+    }
+
+    .collapse {
+        display: block;
+    }
+}

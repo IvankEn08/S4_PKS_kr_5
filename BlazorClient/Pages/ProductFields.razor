@@ -1,0 +1,35 @@
+<div class="form-field">
+    <label for="@NameInputId">Название</label>
+    <input id="@NameInputId" class="form-control" @bind="Product.Name" @bind:event="oninput" />
+    <ValidationMessage For="@(() => Product.Name)" />
+</div>
+
+<div class="form-row">
+    <div class="form-field">
+        <label for="@PriceInputId">Цена</label>
+        <input id="@PriceInputId" class="form-control" type="number" min="0.01" step="0.01" @bind="Product.Price" @bind:event="oninput" />
+        <ValidationMessage For="@(() => Product.Price)" />
+    </div>
+    <div class="form-field">
+        <label for="@QuantityInputId">Количество</label>
+        <input id="@QuantityInputId" class="form-control" type="number" min="0" step="1" @bind="Product.Quantity" @bind:event="oninput" />
+        <ValidationMessage For="@(() => Product.Quantity)" />
+    </div>
+</div>
+
+<div class="form-field">
+    <label for="@DescriptionInputId">Описание</label>
+    <textarea id="@DescriptionInputId" class="form-control" @bind="Product.Description" @bind:event="oninput"></textarea>
+    <ValidationMessage For="@(() => Product.Description)" />
+</div>
+
+@code {
+    [Parameter]
+    public Product Product { get; set; } = new();
+
+    private string FieldPrefix => $"product-{Product.Id}-{GetHashCode()}";
+    private string NameInputId => $"{FieldPrefix}-name";
+    private string PriceInputId => $"{FieldPrefix}-price";
+    private string QuantityInputId => $"{FieldPrefix}-quantity";
+    private string DescriptionInputId => $"{FieldPrefix}-description";
+}
